@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --portal-accent: #1D4077;
+    --portal-accent-soft: #E8EEF7;
+    --portal-navy: #12294D;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    background-color: #EEF2F7;
+    color: #1B2433;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #EEF2F7;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4CEDC;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9BA9BD;
+}
+
+/* ==========================================================================
+   CSS-Only Video-Style Product Animations (6s continuous looping scenes)
+   ========================================================================== */
+
+@keyframes vidScrubber {
+  0% { transform: scaleX(0); opacity: 0.9; }
+  94% { transform: scaleX(1); opacity: 0.9; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes vidPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+/* --- Scene 1: OCEN Logic (Tally Sync -> Deduplicated Accounts) --- */
+@keyframes ocenSyncSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ocenSourceIn {
+  0% { opacity: 0; transform: translateX(-14px); }
+  12%, 86% { opacity: 1; transform: translateX(0); }
+  96%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes ocenBeamTravel {
+  0%, 18% { opacity: 0; transform: translateX(-12px) scale(0.8); }
+  34% { opacity: 1; transform: translateX(0px) scale(1); }
+  50% { opacity: 1; transform: translateX(14px) scale(1); }
+  60%, 100% { opacity: 0; transform: translateX(22px) scale(0.8); }
+}
+
+@keyframes ocenTargetPop {
+  0%, 38% { opacity: 0; transform: translateX(12px) scale(0.96); }
+  52%, 86% { opacity: 1; transform: translateX(0) scale(1); }
+  96%, 100% { opacity: 0; transform: translateX(0) scale(0.98); }
+}
+
+@keyframes ocenBadgeCheck {
+  0%, 48% { opacity: 0; transform: scale(0.75); }
+  60%, 86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* --- Scene 2: CRISP (Consent + Scan -> Financial Signal Bars & Score) --- */
+@keyframes crispConsentDrop {
+  0% { opacity: 0; transform: translateY(-8px); }
+  14%, 86% { opacity: 1; transform: translateY(0); }
+  96%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes crispScanLine {
+  0%, 12% { opacity: 0; transform: translateY(0); }
+  22% { opacity: 0.95; transform: translateY(6px); }
+  45% { opacity: 0.95; transform: translateY(56px); }
+  55%, 100% { opacity: 0; transform: translateY(60px); }
+}
+
+@keyframes crispBar1 {
+  0%, 28% { transform: scaleY(0.12); opacity: 0.35; }
+  46%, 86% { transform: scaleY(0.55); opacity: 1; }
+  96%, 100% { transform: scaleY(0.12); opacity: 0; }
+}
+@keyframes crispBar2 {
+  0%, 32% { transform: scaleY(0.12); opacity: 0.35; }
+  50%, 86% { transform: scaleY(0.72); opacity: 1; }
+  96%, 100% { transform: scaleY(0.12); opacity: 0; }
+}
+@keyframes crispBar3 {
+  0%, 36% { transform: scaleY(0.12); opacity: 0.35; }
+  54%, 86% { transform: scaleY(0.86); opacity: 1; }
+  96%, 100% { transform: scaleY(0.12); opacity: 0; }
+}
+@keyframes crispBar4 {
+  0%, 40% { transform: scaleY(0.12); opacity: 0.35; }
+  58%, 86% { transform: scaleY(1); opacity: 1; }
+  96%, 100% { transform: scaleY(0.12); opacity: 0; }
+}
+
+@keyframes crispScoreRing {
+  0%, 36% { stroke-dashoffset: 100; opacity: 0.3; }
+  62%, 86% { stroke-dashoffset: 18; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 100; opacity: 0; }
+}
+
+@keyframes crispSignalPop {
+  0%, 54% { opacity: 0; transform: translateY(6px); }
+  66%, 86% { opacity: 1; transform: translateY(0); }
+  96%, 100% { opacity: 0; transform: translateY(4px); }
+}
+
+/* --- Scene 3: GiroSafe (Mandate -> Track -> Settled & Receipt Back) --- */
+@keyframes giroTrackFill {
+  0%, 10% { transform: scaleX(0); opacity: 0.7; }
+  38% { transform: scaleX(0.5); opacity: 1; }
+  64%, 86% { transform: scaleX(1); opacity: 1; }
+  96%, 100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes giroCardGlide {
+  0% { opacity: 0; transform: translateX(-8px); }
+  14% { opacity: 1; transform: translateX(0); }
+  38% { opacity: 1; transform: translateX(28px); }
+  64%, 86% { opacity: 1; transform: translateX(58px); }
+  96%, 100% { opacity: 0; transform: translateX(58px); }
+}
+
+@keyframes giroStep1 {
+  0% { opacity: 0.35; transform: scale(0.92); }
+  12%, 86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0.35; }
+}
+
+@keyframes giroStep2 {
+  0%, 28% { opacity: 0.35; transform: scale(0.92); }
+  40%, 86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0.35; }
+}
+
+@keyframes giroStep3 {
+  0%, 56% { opacity: 0.35; transform: scale(0.92); }
+  68%, 86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0.35; }
+}
+
+@keyframes giroRipple {
+  0%, 62% { opacity: 0; transform: scale(0.7); }
+  72% { opacity: 0.55; transform: scale(1.25); }
+  84%, 100% { opacity: 0; transform: scale(1.55); }
+}
+
+.anim-vid-scrubber {
+  transform-origin: left center;
+  animation: vidScrubber 6s linear infinite;
+}
+.anim-pulse-dot {
+  animation: vidPulseDot 1.8s ease-in-out infinite;
+}
+
+.anim-ocen-spin { animation: ocenSyncSpin 3.5s linear infinite; }
+.anim-ocen-src-1 { animation: ocenSourceIn 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-ocen-src-2 { animation: ocenSourceIn 6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s infinite; }
+.anim-ocen-beam { animation: ocenBeamTravel 6s ease-in-out infinite; }
+.anim-ocen-target-1 { animation: ocenTargetPop 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-ocen-target-2 { animation: ocenTargetPop 6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s infinite; }
+.anim-ocen-check { animation: ocenBadgeCheck 6s ease-out infinite; }
+
+.anim-crisp-consent { animation: crispConsentDrop 6s ease-out infinite; }
+.anim-crisp-scan { animation: crispScanLine 6s ease-in-out infinite; }
+.anim-crisp-bar-1 { transform-origin: bottom; animation: crispBar1 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-crisp-bar-2 { transform-origin: bottom; animation: crispBar2 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-crisp-bar-3 { transform-origin: bottom; animation: crispBar3 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-crisp-bar-4 { transform-origin: bottom; animation: crispBar4 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-crisp-ring {
+  stroke-dasharray: 100;
+  animation: crispScoreRing 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.anim-crisp-signal { animation: crispSignalPop 6s ease-out infinite; }
+
+.anim-giro-track {
+  transform-origin: left center;
+  animation: giroTrackFill 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.anim-giro-glide { animation: giroCardGlide 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.anim-giro-s1 { animation: giroStep1 6s ease-out infinite; }
+.anim-giro-s2 { animation: giroStep2 6s ease-out infinite; }
+.anim-giro-s3 { animation: giroStep3 6s ease-out infinite; }
+.anim-giro-ripple { animation: giroRipple 6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-vid-scrubber,
+  .anim-pulse-dot,
+  .anim-ocen-spin,
+  .anim-ocen-src-1,
+  .anim-ocen-src-2,
+  .anim-ocen-beam,
+  .anim-ocen-target-1,
+  .anim-ocen-target-2,
+  .anim-ocen-check,
+  .anim-crisp-consent,
+  .anim-crisp-scan,
+  .anim-crisp-bar-1,
+  .anim-crisp-bar-2,
+  .anim-crisp-bar-3,
+  .anim-crisp-bar-4,
+  .anim-crisp-ring,
+  .anim-crisp-signal,
+  .anim-giro-track,
+  .anim-giro-glide,
+  .anim-giro-s1,
+  .anim-giro-s2,
+  .anim-giro-s3,
+  .anim-giro-ripple {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
