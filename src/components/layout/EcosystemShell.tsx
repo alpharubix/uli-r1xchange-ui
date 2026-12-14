@@ -34,6 +34,7 @@ import { PersonaId, PortalId, ProductId } from '../../types/ecosystem';
 import { EventBusInspectorDrawer } from '../shared/EventBusInspectorDrawer';
 import { PitchTourOverlay } from '../shared/PitchTourOverlay';
 import { StatusBadge } from '../shared/StatusBadge';
+import uliIcon from '../../assets/ULI_icon.svg';
 
 interface PortalMeta {
   id: PortalId;
@@ -309,20 +310,26 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
               <div className="border-b border-[#D5DCE6] p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-white font-extrabold text-sm shadow-sm"
-                      style={{ backgroundColor: portal.accent }}
-                    >
-                      {portal.id === 'uli'
-                        ? 'U'
-                        : portal.id === 'ocen'
-                        ? 'OL'
-                        : portal.id === 'crisp'
-                        ? 'CR'
-                        : portal.id === 'girosafe'
-                        ? 'GS'
-                        : 'BY'}
-                    </div>
+                    {portal.id === 'uli' ? (
+                      <img
+                        src={uliIcon}
+                        alt="ULI Logo"
+                        className="h-9 w-9 shrink-0 rounded-xl"
+                      />
+                    ) : (
+                      <div
+                        className="flex h-9 w-9 items-center justify-center rounded-xl text-white font-extrabold text-sm shadow-sm"
+                        style={{ backgroundColor: portal.accent }}
+                      >
+                        {portal.id === 'ocen'
+                          ? 'OL'
+                          : portal.id === 'crisp'
+                          ? 'CR'
+                          : portal.id === 'girosafe'
+                          ? 'GS'
+                          : 'BY'}
+                      </div>
+                    )}
                     <div>
                       <div className="text-sm font-extrabold text-[#12294D] leading-tight">
                         {portal.name}

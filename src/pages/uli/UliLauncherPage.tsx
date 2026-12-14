@@ -10,13 +10,13 @@ import {
   Landmark,
   Lock,
   RefreshCw,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { useEcosystem } from '../../context/EcosystemContext';
 import { KpiCard } from '../../components/shared/KpiCard';
 import { StatusBadge } from '../../components/shared/StatusBadge';
 import { formatINRCompact } from '../../utils/formatters';
+import uliIcon from '../../assets/ULI_icon.svg';
 
 export const UliLauncherPage: React.FC = () => {
   const { state, setTourOpen, setTourStep } = useEcosystem();
@@ -67,7 +67,7 @@ export const UliLauncherPage: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#93C5FD]">
-              <ShieldCheck className="h-3.5 w-3.5" />
+              <img src={uliIcon} alt="ULI Logo" className="h-4 w-4 rounded" />
               <span>ULI Control Plane · {state.company.gstin}</span>
             </div>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight">

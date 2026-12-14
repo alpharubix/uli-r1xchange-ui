@@ -14,6 +14,7 @@ import { useEcosystem } from '../../context/EcosystemContext';
 import { SupplyChainRole } from '../../types/ecosystem';
 import { OtpVerificationModal } from '../../components/shared/OtpVerificationModal';
 import { ProductMotionPreview } from '../../components/landing/ProductMotionPreview';
+import uliIcon from '../../assets/ULI_icon.svg';
 
 export const AuthLoginPage: React.FC = () => {
   const { signInDemo, linkExistingCrispAccount, state } = useEcosystem();
@@ -42,18 +43,11 @@ export const AuthLoginPage: React.FC = () => {
             onClick={() => navigate('/')}
             className="flex items-center gap-2.5 cursor-pointer"
           >
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <circle
-                cx="14"
-                cy="14"
-                r="10.5"
-                stroke="#0F2744"
-                strokeWidth="2.4"
-                strokeDasharray="50 18"
-                strokeLinecap="round"
-              />
-              <circle cx="14" cy="14" r="3" fill="#2B62C9" />
-            </svg>
+            <img
+              src={uliIcon}
+              alt="ULI Logo"
+              className="h-9 w-9 shrink-0 rounded-lg"
+            />
             <div>
               <div className="text-base font-extrabold tracking-tight text-[#0F2744] leading-none">
                 ULI
@@ -577,13 +571,16 @@ export const AuthSignUpPage: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-[#F8FAFD] p-4 lg:p-8">
       <div className="w-full max-w-2xl rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-card">
         <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#2B62C9]">
-              Create ULI Account
-            </span>
-            <h1 className="text-2xl font-light text-[#0F2744]">
-              Sign up once, then turn on only the products you need
-            </h1>
+          <div className="flex items-center gap-3">
+            <img src={uliIcon} alt="ULI Logo" className="h-10 w-10 shrink-0 rounded-xl" />
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#2B62C9]">
+                Create ULI Account
+              </span>
+              <h1 className="text-2xl font-light text-[#0F2744]">
+                Sign up once, then turn on only the products you need
+              </h1>
+            </div>
           </div>
           <button
             onClick={() => navigate('/')}
