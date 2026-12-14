@@ -172,7 +172,7 @@ export const AuthLoginPage: React.FC = () => {
 
                   <div className="space-y-2.5">
                     <a
-                      href="https://ocen-logic-ui.vercel.app/"
+                      href="https://www.ocenlogic.com/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-between rounded-lg bg-[#E6F4F1] px-4 py-2.5 text-xs font-semibold text-[#0B7A69] hover:bg-[#d7ece8] transition-colors"
@@ -388,7 +388,7 @@ export const AuthLoginPage: React.FC = () => {
 
               <div className="mt-7 pt-4 border-t border-[#EEF2F7]">
                 <a
-                  href="https://ocen-logic-ui.vercel.app/"
+                  href="https://www.ocenlogic.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-between rounded-lg bg-[#E6F4F1] px-4 py-2.5 text-xs font-semibold text-[#0B7A69] hover:bg-[#d7ece8] transition-colors"
@@ -555,7 +555,7 @@ export const AuthLoginPage: React.FC = () => {
             <div>© 2026 <a href="https://r1xchange.com" target="_blank" rel="noopener noreferrer" className="text-[#002794] hover:underline">R1Xchange</a> · Unified Lending Interface</div>
             <div className="flex items-center gap-5">
               <a
-                href="https://ocen-logic-ui.vercel.app/"
+                href="https://www.ocenlogic.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#0F2744]"

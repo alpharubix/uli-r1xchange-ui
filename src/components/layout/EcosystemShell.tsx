@@ -178,7 +178,7 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                 <span>Home</span>
               </button>
               <a
-                href="https://ocen-logic-ui.vercel.app/"
+                href="https://www.ocenlogic.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold text-[#5A6675] hover:text-[#0B7A69] hover:bg-[#E6F4F1]"
