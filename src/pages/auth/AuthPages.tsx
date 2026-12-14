@@ -493,7 +493,7 @@ export const AuthLoginPage: React.FC = () => {
                 <button
                   onClick={() => {
                     signInDemo();
-                    navigate('/girosafe/dashboard');
+                    navigate('https://girosafe.com/');
                   }}
                   className="w-full inline-flex items-center justify-between rounded-lg bg-[#FEF3E7] px-4 py-2.5 text-xs font-semibold text-[#B4530A] hover:bg-[#fce6ce] transition-colors"
                 >
