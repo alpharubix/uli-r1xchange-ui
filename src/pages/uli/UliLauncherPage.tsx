@@ -43,6 +43,7 @@ export const UliLauncherPage: React.FC = () => {
     crisp: {
       accent: '#2B62C9',
       route: '/crisp/dashboard',
+      externalUrl: 'https://checkcrisp.com',
       icon: <FileCheck2 className="h-5 w-5" />,
       tagline: 'Credit Underwriting · BSA, GST, ITR, CIBIL & KYC with Subject Consent',
       billingLabel: 'Per-Report Credit Model — each check uses 1 ULI report credit',
