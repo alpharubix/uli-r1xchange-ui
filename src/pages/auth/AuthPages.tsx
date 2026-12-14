@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,6 +8,7 @@ import {
   ChevronDown,
   FileCheck2,
   Landmark,
+  LogOut,
   Smartphone,
 } from 'lucide-react';
 import { useEcosystem } from '../../context/EcosystemContext';
@@ -17,8 +18,9 @@ import { ProductMotionPreview } from '../../components/landing/ProductMotionPrev
 import uliIcon from '../../assets/ULI_icon.svg';
 
 export const AuthLoginPage: React.FC = () => {
-  const { signInDemo, linkExistingCrispAccount, state } = useEcosystem();
+  const { signInDemo, signOut, linkExistingCrispAccount, state } = useEcosystem();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const emailInputRef = useRef<HTMLInputElement>(null);
 
   const [authMode, setAuthMode] = useState<'signin' | 'link_crisp'>('signin');
@@ -27,6 +29,7 @@ export const AuthLoginPage: React.FC = () => {
   const [credential, setCredential] = useState('482910');
   const [crispEmail, setCrispEmail] = useState('amit.mehta@mehtahealth.in');
   const [otpOpen, setOtpOpen] = useState(false);
+  const [signedInCard, setSignedInCard] = useState(searchParams.get('signedIn') === '1');
 
   const focusSignIn = () => {
     setAuthMode('signin');
@@ -105,7 +108,7 @@ export const AuthLoginPage: React.FC = () => {
             <h1 className="text-4xl sm:text-[46px] font-light tracking-[-0.02em] leading-[1.15] text-[#0F2744]">
               One platform.
               <br />
-              Three ways to run business credit.
+              3 ways to optimize business credit.
             </h1>
 
             <p className="text-[15px] leading-relaxed text-[#5A6675] max-w-xl">
@@ -137,119 +140,182 @@ export const AuthLoginPage: React.FC = () => {
           {/* Right: Clean, Normal Customer Sign-In Module */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-[0_8px_30px_rgba(15,39,68,0.06)]">
-              <div className="flex items-center justify-between border-b border-[#EEF2F7] pb-3.5">
-                <div>
-                  <h2 className="text-lg font-medium text-[#0F2744]">
-                    {authMode === 'signin' ? 'Sign in to ULI' : 'Link CRISP account'}
-                  </h2>
-                  <p className="text-xs text-[#5A6675]">
-                    {authMode === 'signin'
-                      ? 'Access your workspace and connected products'
-                      : 'Bring your existing CRISP reports into ULI'}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setAuthMode(authMode === 'signin' ? 'link_crisp' : 'signin')}
-                  className="text-xs font-medium text-[#2B62C9] hover:underline"
-                >
-                  {authMode === 'signin' ? 'Link CRISP?' : '← Back'}
-                </button>
-              </div>
-
-              {authMode === 'signin' ? (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    signInDemo(email);
-                    navigate('/uli/launcher');
-                  }}
-                  className="mt-5 space-y-4"
-                >
-                  <div>
-                    <label className="block text-xs font-medium text-[#374659]">
-                      Work Email or Mobile Number
-                    </label>
-                    <input
-                      ref={emailInputRef}
-                      type="text"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@company.com"
-                      className="mt-1.5 w-full rounded-lg border border-[#D8E1EC] px-3.5 py-2.5 text-sm text-[#0F2744] focus:border-[#0F2744] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <label className="block text-xs font-medium text-[#374659]">
-                        {loginMethod === 'otp' ? 'Verification Code (OTP)' : 'Password'}
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const next = loginMethod === 'otp' ? 'password' : 'otp';
-                          setLoginMethod(next);
-                          setCredential(next === 'otp' ? '482910' : '••••••••••••');
-                        }}
-                        className="text-[11px] font-medium text-[#2B62C9] hover:underline"
-                      >
-                        {loginMethod === 'otp' ? 'Use password' : 'Use OTP'}
-                      </button>
+              {signedInCard ? (
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between border-b border-[#EEF2F7] pb-3.5">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B7A69]">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>Signed in with ULI</span>
+                      </div>
+                      <h2 className="mt-1 text-lg font-medium text-[#0F2744]">
+                        {state.company.name}
+                      </h2>
+                      <p className="text-xs text-[#5A6675]">{email}</p>
                     </div>
-                    <input
-                      type={loginMethod === 'password' ? 'password' : 'text'}
-                      required
-                      value={credential}
-                      onChange={(e) => setCredential(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-[#D8E1EC] px-3.5 py-2.5 text-sm text-[#0F2744] focus:border-[#0F2744] focus:outline-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#193A63] transition-colors"
-                  >
-                    <span>Sign in</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-
-                  <div className="flex items-center justify-between text-xs pt-2 border-t border-[#EEF2F7]">
-                    <span className="text-[#5A6675]">New to ULI?</span>
                     <button
                       type="button"
-                      onClick={() => navigate('/auth/signup')}
-                      className="font-semibold text-[#0B7A69] hover:underline"
+                      onClick={() => {
+                        signOut();
+                        setSignedInCard(false);
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#5A6675] hover:text-[#B3261E]"
                     >
-                      Create business account →
+                      <LogOut className="h-3.5 w-3.5" />
+                      Sign out
                     </button>
                   </div>
-                </form>
-              ) : (
-                <div className="mt-5 space-y-4">
-                  <p className="text-xs text-[#5A6675] leading-relaxed">
-                    Already use CRISP? Verify your registered email with a one-time code to connect your past reports to ULI.
-                  </p>
-                  <div>
-                    <label className="block text-xs font-medium text-[#374659]">
-                      CRISP Registered Email
-                    </label>
-                    <input
-                      type="email"
-                      value={crispEmail}
-                      onChange={(e) => setCrispEmail(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-[#D8E1EC] px-3.5 py-2.5 text-sm focus:border-[#2B62C9] focus:outline-none"
-                    />
+
+                  <div className="text-xs font-medium text-[#374659]">
+                    Choose a product to open:
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setOtpOpen(true)}
-                    className="w-full rounded-lg bg-[#2B62C9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2250A8]"
-                  >
-                    Verify Email &amp; Link
-                  </button>
+
+                  <div className="space-y-2.5">
+                    <a
+                      href="https://ocen-logic-ui.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-between rounded-lg bg-[#E6F4F1] px-4 py-2.5 text-xs font-semibold text-[#0B7A69] hover:bg-[#d7ece8] transition-colors"
+                    >
+                      <span>Open OCEN Logic</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                    <a
+                      href="https://checkcrisp.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-between rounded-lg bg-[#EAF0FC] px-4 py-2.5 text-xs font-semibold text-[#2B62C9] hover:bg-[#dce7fb] transition-colors"
+                    >
+                      <span>Open CRISP</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/girosafe/dashboard')}
+                      className="w-full inline-flex items-center justify-between rounded-lg bg-[#FEF3E7] px-4 py-2.5 text-xs font-semibold text-[#B4530A] hover:bg-[#fce6ce] transition-colors"
+                    >
+                      <span>Open GiroSafe</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between border-b border-[#EEF2F7] pb-3.5">
+                    <div>
+                      <h2 className="text-lg font-medium text-[#0F2744]">
+                        {authMode === 'signin' ? 'Sign in to ULI' : 'Link CRISP account'}
+                      </h2>
+                      <p className="text-xs text-[#5A6675]">
+                        {authMode === 'signin'
+                          ? 'Access your workspace and connected products'
+                          : 'Bring your existing CRISP reports into ULI'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setAuthMode(authMode === 'signin' ? 'link_crisp' : 'signin')}
+                      className="text-xs font-medium text-[#2B62C9] hover:underline"
+                    >
+                      {authMode === 'signin' ? 'Link CRISP?' : '← Back'}
+                    </button>
+                  </div>
+
+                  {authMode === 'signin' ? (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        signInDemo(email);
+                        setSignedInCard(true);
+                      }}
+                      className="mt-5 space-y-4"
+                    >
+                      <div>
+                        <label className="block text-xs font-medium text-[#374659]">
+                          Work Email or Mobile Number
+                        </label>
+                        <input
+                          ref={emailInputRef}
+                          type="text"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="name@company.com"
+                          className="mt-1.5 w-full rounded-lg border border-[#D8E1EC] px-3.5 py-2.5 text-sm text-[#0F2744] focus:border-[#0F2744] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <label className="block text-xs font-medium text-[#374659]">
+                            {loginMethod === 'otp' ? 'Verification Code (OTP)' : 'Password'}
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = loginMethod === 'otp' ? 'password' : 'otp';
+                              setLoginMethod(next);
+                              setCredential(next === 'otp' ? '482910' : '••••••••••••');
+                            }}
+                            className="text-[11px] font-medium text-[#2B62C9] hover:underline"
+                          >
+                            {loginMethod === 'otp' ? 'Use password' : 'Use OTP'}
+                          </button>
+                        </div>
+                        <input
+                          type={loginMethod === 'password' ? 'password' : 'text'}
+                          required
+                          value={credential}
+                          onChange={(e) => setCredential(e.target.value)}
+                          className="mt-1.5 w-full rounded-lg border border-[#D8E1EC] px-3.5 py-2.5 text-sm text-[#0F2744] focus:border-[#0F2744] focus:outline-none"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#193A63] transition-colors"
+                      >
+                        <span>Sign in</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+
+                      <div className="flex items-center justify-between text-xs pt-2 border-t border-[#EEF2F7]">
+                        <span className="text-[#5A6675]">New to ULI?</span>
+                        <button
+                          type="button"
+                          onClick={() => navigate('/auth/signup')}
+                          className="font-semibold text-[#0B7A69] hover:underline"
+                        >
+                          Create business account →
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="mt-5 space-y-4">
+                      <p className="text-xs text-[#5A6675] leading-relaxed">
+                        Already use CRISP? Verify your registered email with a one-time code to connect your past reports to ULI.
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-[#374659]">
+                          CRISP Registered Email
+                        </label>
+                        <input
+                          type="email"
+                          value={crispEmail}
+                          onChange={(e) => setCrispEmail(e.target.value)}
+                          className="mt-1.5 w-full rounded-lg border border-[#D8E1EC] px-3.5 py-2.5 text-sm focus:border-[#2B62C9] focus:outline-none"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setOtpOpen(true)}
+                        className="w-full rounded-lg bg-[#2B62C9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2250A8]"
+                      >
+                        Verify Email &amp; Link
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -263,7 +329,7 @@ export const AuthLoginPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-6">
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1D4E89]">
-                Our Three Products
+                Our 3 Products
               </div>
               <h2 className="mt-2 text-3xl sm:text-[38px] font-light tracking-[-0.02em] leading-[1.15] text-[#0F2744]">
                 Choose your product.
@@ -488,15 +554,6 @@ export const AuthLoginPage: React.FC = () => {
           <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF2F7] pt-6 text-xs text-[#5A6675]">
             <div>© 2026 <a href="https://r1xchange.com" target="_blank" rel="noopener noreferrer" className="text-[#002794] hover:underline">R1Xchange</a> · Unified Lending Interface</div>
             <div className="flex items-center gap-5">
-              <button
-                onClick={() => {
-                  signInDemo();
-                  navigate('/uli/launcher');
-                }}
-                className="hover:text-[#0F2744]"
-              >
-                ULI Hub
-              </button>
               <a
                 href="https://ocen-logic-ui.vercel.app/"
                 target="_blank"
@@ -538,7 +595,7 @@ export const AuthLoginPage: React.FC = () => {
           setOtpOpen(false);
           linkExistingCrispAccount(crispEmail);
           signInDemo(crispEmail);
-          navigate('/uli/launcher');
+          setSignedInCard(true);
         }}
       />
     </div>
@@ -562,7 +619,7 @@ export const AuthSignUpPage: React.FC = () => {
   const finishOnboarding = (e: React.FormEvent) => {
     e.preventDefault();
     completeSignUp({ contactName, companyName, phone, email, pan, gstin, role });
-    navigate('/uli/billing');
+    navigate('/?signedIn=1');
   };
 
   return (

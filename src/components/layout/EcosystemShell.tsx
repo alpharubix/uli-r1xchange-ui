@@ -4,17 +4,16 @@ import {
   Activity,
   AlertCircle,
   BadgeIndianRupee,
-  Bell,
   Building2,
   CheckCircle2,
   ChevronDown,
   Compass,
   CreditCard,
+  ExternalLink,
   FileCheck2,
   FileSpreadsheet,
   IndianRupee,
   Landmark,
-  Layers,
   LayoutDashboard,
   Lock,
   LogOut,
@@ -49,17 +48,11 @@ interface PortalMeta {
 const PORTALS: Record<PortalId, PortalMeta> = {
   uli: {
     id: 'uli',
-    name: 'ULI Platform',
+    name: 'ULI',
     domain: 'uli.r1xchange.com',
-    tagline: 'One login, one bill, one business profile',
+    tagline: 'Unified Lending Interface',
     accent: '#1D4077',
-    navItems: [
-      { to: '/uli/launcher', label: 'Product Launcher', icon: <LayoutDashboard className="h-4 w-4" /> },
-      { to: '/uli/billing', label: 'Plans & Checkout', icon: <CreditCard className="h-4 w-4" /> },
-      { to: '/uli/profile', label: 'Business Profile & RBAC', icon: <Building2 className="h-4 w-4" /> },
-      { to: '/uli/consents', label: 'Consent & Audit Log', icon: <ShieldCheck className="h-4 w-4" /> },
-      { to: '/uli/support', label: 'Alerts & R1X Ops', icon: <Bell className="h-4 w-4" /> },
-    ],
+    navItems: [],
   },
   ocen: {
     id: 'ocen',
@@ -129,6 +122,7 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
     tourOpen,
     setTourOpen,
     setTourStep,
+    setProductLifecycle,
     resetDemoState,
     signOut,
     toast,
@@ -144,11 +138,9 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
     ? 'ocen'
     : location.pathname.startsWith('/crisp')
     ? 'crisp'
-    : location.pathname.startsWith('/girosafe')
-    ? 'girosafe'
     : location.pathname.startsWith('/buyer-portal')
     ? 'buyer'
-    : 'uli';
+    : 'girosafe';
 
   const portal = PORTALS[activePortalId];
   const entitlement = portal.productKey
@@ -164,7 +156,7 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const jumpPortal = (id: PortalId) => {
     setMobileNavOpen(false);
-    if (id === 'uli') navigate('/uli/launcher');
+    if (id === 'uli') navigate('/');
     if (id === 'ocen') navigate('/ocen/dashboard');
     if (id === 'crisp') navigate('/crisp/dashboard');
     if (id === 'girosafe') navigate('/girosafe/dashboard');
@@ -180,26 +172,39 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 onClick={() => navigate('/')}
-                className="rounded-md px-2.5 py-1 text-xs font-medium text-[#5A6675] hover:bg-[#F2F6FB] hover:text-[#0F2744]"
+                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold text-[#0F2744] hover:bg-[#F2F6FB]"
               >
-                Home
+                <img src={uliIcon} alt="ULI" className="h-4 w-4 rounded" />
+                <span>Home</span>
               </button>
-              {(['uli', 'ocen', 'crisp', 'girosafe'] as PortalId[]).map((pid) => {
-                const p = PORTALS[pid];
-                const active = pid === activePortalId;
-                return (
-                  <button
-                    key={pid}
-                    onClick={() => jumpPortal(pid)}
-                    className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
-                      active ? 'text-white shadow-sm' : 'text-[#5A6675] hover:text-[#0F2744] hover:bg-[#F2F6FB]'
-                    }`}
-                    style={active ? { backgroundColor: p.accent } : undefined}
-                  >
-                    {p.name.replace(' Platform', '')}
-                  </button>
-                );
-              })}
+              <a
+                href="https://ocen-logic-ui.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold text-[#5A6675] hover:text-[#0B7A69] hover:bg-[#E6F4F1]"
+              >
+                <span>OCEN Logic</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href="https://checkcrisp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold text-[#5A6675] hover:text-[#2B62C9] hover:bg-[#EAF0FC]"
+              >
+                <span>CRISP</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <button
+                onClick={() => jumpPortal('girosafe')}
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
+                  activePortalId === 'girosafe'
+                    ? 'bg-[#B4530A] text-white shadow-sm'
+                    : 'text-[#5A6675] hover:text-[#0F2744] hover:bg-[#F2F6FB]'
+                }`}
+              >
+                GiroSafe
+              </button>
             </div>
 
             <div className="relative flex items-center gap-2">
@@ -256,7 +261,7 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                         setTourOpen(!tourOpen);
                         if (!tourOpen) {
                           setTourStep(0);
-                          navigate('/uli/launcher');
+                          navigate('/');
                         }
                         setDemoMenuOpen(false);
                       }}
@@ -349,7 +354,7 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
               {/* Navigation */}
               <nav className="flex-1 space-y-1 p-3 overflow-y-auto">
                 <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#5A6675]">
-                  {entryMode === 'standalone' && activePortalId !== 'uli'
+                  {entryMode === 'standalone'
                     ? 'Standalone Product Menu'
                     : 'Portal Navigation'}
                 </div>
@@ -387,78 +392,17 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                   </NavLink>
                 ))}
 
-                {/* Cross-Product Switcher inside Sidebar ONLY when Unified ULI Mode is active (Slide 6) */}
-                {entryMode === 'uli' && activePortalId !== 'buyer' && (
-                  <div className="pt-5">
-                    <div className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#5A6675]">
-                      ULI Connected Products
-                    </div>
-                    <div className="space-y-1">
-                      {(['uli', 'ocen', 'crisp', 'girosafe'] as PortalId[]).map((pid) => {
-                        const p = PORTALS[pid];
-                        const ent = p.productKey
-                          ? state.entitlements.find((e) => e.product === p.productKey)
-                          : undefined;
-                        const active = pid === activePortalId;
-                        return (
-                          <button
-                            key={pid}
-                            onClick={() => jumpPortal(pid)}
-                            className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs transition-all ${
-                              active
-                                ? 'bg-[#EEF2F7] font-bold text-[#12294D]'
-                                : 'text-[#5A6675] hover:bg-[#EEF2F7]/70 hover:text-[#12294D]'
-                            }`}
-                          >
-                            <span className="flex items-center gap-2">
-                              <span
-                                className="h-2 w-2 rounded-full"
-                                style={{ backgroundColor: p.accent }}
-                              />
-                              <span>{p.name.replace(' Platform', '')}</span>
-                            </span>
-                            {ent ? (
-                              <span
-                                className={`text-[10px] font-semibold ${
-                                  ent.lifecycle === 'active'
-                                    ? 'text-[#0B7A69]'
-                                    : ent.lifecycle === 'closed'
-                                    ? 'text-[#5A6675]'
-                                    : 'text-[#B4530A]'
-                                }`}
-                              >
-                                {ent.product === 'crisp'
-                                  ? `${ent.reportCredits || 0} cr`
-                                  : ent.lifecycle === 'active'
-                                  ? 'Active'
-                                  : ent.lifecycle === 'read_only_grace'
-                                  ? 'Grace'
-                                  : 'Locked'}
-                              </span>
-                            ) : (
-                              <Layers className="h-3 w-3 text-[#1D4077]" />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {entryMode === 'standalone' && activePortalId !== 'uli' && (
+                {entryMode === 'standalone' && (
                   <div className="mt-5 rounded-xl border border-dashed border-[#D5DCE6] bg-[#F8FAFC] p-3 text-[11px] text-[#5A6675]">
-                    <div className="font-bold text-[#12294D]">Standalone Front Door</div>
+                    <div className="font-bold text-[#12294D]">Standalone View</div>
                     <p className="mt-1">
-                      Showing {portal.domain} on its own—only this product&apos;s menu and checkout appear (Slide 6).
+                      Showing {portal.name} menu on its own.
                     </p>
                     <button
-                      onClick={() => {
-                        setEntryMode('uli');
-                        navigate('/uli/launcher');
-                      }}
+                      onClick={() => setEntryMode('uli')}
                       className="mt-2 font-semibold text-[#1D4077] hover:underline"
                     >
-                      Move into ULI with same account →
+                      Enable connected account view →
                     </button>
                   </div>
                 )}
@@ -551,10 +495,10 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                   </span>
                 </div>
                 <button
-                  onClick={() => navigate('/uli/billing')}
+                  onClick={() => setProductLifecycle(entitlement.product, 'active')}
                   className="rounded-lg bg-[#B4530A] px-3 py-1 text-[11px] font-bold text-white"
                 >
-                  Renew in ULI Billing
+                  Renew Subscription
                 </button>
               </div>
             )}
@@ -564,11 +508,11 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                 <div className="flex items-center gap-2 font-medium">
                   <Lock className="h-4 w-4 shrink-0" />
                   <span>
-                    <strong>Read-Only Grace Mode (Slide 5):</strong> Subscription ended. All historical data is preserved, but edits &amp; new runs are paused until renewal.
+                    <strong>Read-Only Grace Mode:</strong> Subscription ended. All historical data is preserved, but edits &amp; new runs are paused until renewal.
                   </span>
                 </div>
                 <button
-                  onClick={() => navigate('/uli/billing')}
+                  onClick={() => setProductLifecycle(entitlement.product, 'active')}
                   className="rounded-lg bg-[#1D4077] px-3 py-1 text-[11px] font-bold text-white"
                 >
                   Renew Subscription
@@ -586,14 +530,14 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                     {portal.name} Access Inactive
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-[#5A6675]">
-                    Per Slide 4 &amp; 5 architecture, products switch on only after signed payment confirmation. Your company data is safely preserved whenever you activate or renew.
+                    Your company data is safely preserved whenever you activate or renew this product.
                   </p>
                   <button
-                    onClick={() => navigate('/uli/billing')}
+                    onClick={() => setProductLifecycle(entitlement.product, 'active')}
                     className="mt-5 w-full rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm"
                     style={{ backgroundColor: portal.accent }}
                   >
-                    Activate {portal.name} in Plans &amp; Checkout →
+                    Activate {portal.name} →
                   </button>
                 </div>
               </div>

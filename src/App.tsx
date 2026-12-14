@@ -3,11 +3,6 @@ import { EcosystemProvider } from './context/EcosystemContext';
 import { EcosystemShell } from './components/layout/EcosystemShell';
 
 import { AuthLoginPage, AuthSignUpPage } from './pages/auth/AuthPages';
-import { UliLauncherPage } from './pages/uli/UliLauncherPage';
-import { UliBillingPage } from './pages/uli/UliBillingPage';
-import { UliProfilePage } from './pages/uli/UliProfilePage';
-import { UliConsentsPage } from './pages/uli/UliConsentsPage';
-import { UliSupportOpsPage } from './pages/uli/UliSupportOpsPage';
 
 import { OcenDashboardPage } from './pages/ocen/OcenDashboardPage';
 import { OcenAccountsPage } from './pages/ocen/OcenAccountsPage';
@@ -43,12 +38,7 @@ export function App() {
             <Route path="/auth/login" element={<AuthLoginPage />} />
             <Route path="/auth/signup" element={<AuthSignUpPage />} />
 
-            {/* ULI Core Control Plane */}
-            <Route path="/uli/launcher" element={<UliLauncherPage />} />
-            <Route path="/uli/billing" element={<UliBillingPage />} />
-            <Route path="/uli/profile" element={<UliProfilePage />} />
-            <Route path="/uli/consents" element={<UliConsentsPage />} />
-            <Route path="/uli/support" element={<UliSupportOpsPage />} />
+            <Route path="/uli/*" element={<Navigate to="/" replace />} />
 
             {/* OCEN Logic ERP */}
             <Route path="/ocen/dashboard" element={<OcenDashboardPage />} />

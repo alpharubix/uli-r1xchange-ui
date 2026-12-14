@@ -110,7 +110,7 @@ export const OcenAccountsPage: React.FC = () => {
         <div>
           <h1 className="text-xl font-extrabold text-[#12294D]">Customer Accounts</h1>
           <p className="text-xs text-[#5A6675]">
-            Three ways to add customers (Slide 7): Tally Ledger Sync, Bulk CSV/Excel Import, or Create Account with duplicate protection.
+            3 ways to add customers (Slide 7): Tally Ledger Sync, Bulk CSV/Excel Import, or Create Account with duplicate protection.
           </p>
         </div>
 

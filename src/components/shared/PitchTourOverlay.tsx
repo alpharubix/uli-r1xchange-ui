@@ -1,6 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Compass, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  X,
+} from 'lucide-react';
 import { useEcosystem } from '../../context/EcosystemContext';
 
 export interface TourStepDef {
@@ -17,7 +23,7 @@ export const PITCH_TOUR_STEPS: TourStepDef[] = [
     title: '1. Sign Up Once & Switch On Products (ULI)',
     portalLabel: 'ULI Control Plane',
     portalColor: '#1D4077',
-    route: '/uli/launcher',
+    route: '/',
     narrative:
       'A distributor signs in once on uli.r1xchange.com. One shared identity, GST business profile, and consolidated billing center govern OCEN Logic (subscription), CRISP (per-report credits), and GiroSafe (monthly debit usage).',
     actionHint: 'Explore active product cards, or test "Plans & Checkout" to simulate idempotent payment webhooks.',
@@ -80,7 +86,7 @@ export const PITCH_TOUR_STEPS: TourStepDef[] = [
     title: '8. The Compounding Data Loop',
     portalLabel: 'Architecture Event Bus',
     portalColor: '#1D4077',
-    route: '/uli/consents',
+    route: '/girosafe/collections',
     narrative:
       'Every collected UTR or NACH bounce feeds back (with consent) into CRISP’s future credit intelligence, turning ERP + Underwriting + Automated Collection into one defensible B2B flywheel.',
     actionHint: 'Open the "Event Bus & GIROPie" Inspector in the top bar to view the live cross-portal trail.',
