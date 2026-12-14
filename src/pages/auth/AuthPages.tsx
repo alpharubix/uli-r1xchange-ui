@@ -189,14 +189,15 @@ export const AuthLoginPage: React.FC = () => {
                       <span>Open CRISP</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/girosafe/dashboard')}
+                    <a
+                      href="https://girosafe.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-between rounded-lg bg-[#FEF3E7] px-4 py-2.5 text-xs font-semibold text-[#B4530A] hover:bg-[#fce6ce] transition-colors"
                     >
                       <span>Open GiroSafe</span>
                       <ArrowUpRight className="h-4 w-4" />
-                    </button>
+                    </a>
                   </div>
                 </div>
               ) : (
@@ -490,16 +491,15 @@ export const AuthLoginPage: React.FC = () => {
               </div>
 
               <div className="mt-7 pt-4 border-t border-[#EEF2F7]">
-                <button
-                  onClick={() => {
-                    signInDemo();
-                    navigate('https://girosafe.com/');
-                  }}
+                <a
+                  href="https://girosafe.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-between rounded-lg bg-[#FEF3E7] px-4 py-2.5 text-xs font-semibold text-[#B4530A] hover:bg-[#fce6ce] transition-colors"
                 >
                   <span>Go to GiroSafe</span>
                   <ArrowUpRight className="h-4 w-4" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -570,15 +570,14 @@ export const AuthLoginPage: React.FC = () => {
               >
                 CRISP
               </a>
-              <button
-                onClick={() => {
-                  signInDemo();
-                  navigate('/girosafe/dashboard');
-                }}
+              <a
+                href="https://girosafe.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-[#0F2744]"
               >
                 GiroSafe
-              </button>
+              </a>
             </div>
           </footer>
         </div>

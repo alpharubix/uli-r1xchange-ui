@@ -195,16 +195,15 @@ export const EcosystemShell: React.FC<{ children: React.ReactNode }> = ({ childr
                 <span>CRISP</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
-              <button
-                onClick={() => jumpPortal('girosafe')}
-                className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
-                  activePortalId === 'girosafe'
-                    ? 'bg-[#B4530A] text-white shadow-sm'
-                    : 'text-[#5A6675] hover:text-[#0F2744] hover:bg-[#F2F6FB]'
-                }`}
+              <a
+                href="https://girosafe.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold text-[#5A6675] hover:text-[#B4530A] hover:bg-[#FEF3E7]"
               >
-                GiroSafe
-              </button>
+                <span>GiroSafe</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
 
             <div className="relative flex items-center gap-2">
