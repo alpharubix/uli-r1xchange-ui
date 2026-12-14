@@ -486,7 +486,7 @@ export const AuthLoginPage: React.FC = () => {
           </div>
 
           <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF2F7] pt-6 text-xs text-[#5A6675]">
-            <div>© 2026 R1Xchange · Unified Lending Interface</div>
+            <div>© 2026 <a href="https://r1xchange.com" target="_blank" rel="noopener noreferrer" className="text-[#002794] hover:underline">R1Xchange</a> · Unified Lending Interface</div>
             <div className="flex items-center gap-5">
               <button
                 onClick={() => {
